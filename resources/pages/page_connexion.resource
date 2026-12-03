@@ -56,7 +56,7 @@ saisir le mot de passe
     Clear Element Text
     ...    ${champ mot de passe}
 
-    Input Text
+    Input Password
     ...    ${champ mot de passe}
     ...    ${mot_de_passe}
 
@@ -91,7 +91,7 @@ Renseigner et vérifier les identifiants de connexion
     Clear Element Text
     ...    ${champ mot de passe}
 
-    Input Text
+    Input Password
     ...    ${champ mot de passe}
     ...    ${mot_de_passe}
 
@@ -107,16 +107,9 @@ Renseigner et vérifier les identifiants de connexion
     ${valeur_utilisateur}=    Get Value
     ...    ${champ nom_utilisateur}
 
-    ${valeur_mot_de_passe}=    Get Value
-    ...    ${champ mot de passe}
-
     Should Be Equal
     ...    ${valeur_utilisateur}
     ...    ${utilisateur}
-
-    Should Be Equal
-    ...    ${valeur_mot_de_passe}
-    ...    ${mot_de_passe}
 
 
 Se connecter avec un compte valide

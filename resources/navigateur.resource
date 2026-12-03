@@ -25,6 +25,12 @@ ouvrir le navigateur et accéder à l'application
     ...    add_argument
     ...    --disable-popup-blocking
 
+    # Exception HTTP pour la plateforme de test HOMEY
+    Call Method
+    ...    ${options}
+    ...    add_argument
+    ...    --unsafely-treat-insecure-origin-as-secure\=http://livraison3.testacademy.fr
+
     IF    $JENKINS_URL
         Call Method
         ...    ${options}
