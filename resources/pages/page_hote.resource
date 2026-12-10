@@ -1,3 +1,4 @@
+
 *** Settings ***
 Library    SeleniumLibrary
 
@@ -228,22 +229,11 @@ Le message d'erreur Hôte doit contenir
 Se connecter avec le compte Hôte créé
     [Arguments]    ${utilisateur}    ${mot_de_passe}
 
-    Wait Until Element Is Visible
-    ...    ${champ connexion apres creation hote}
-    ...    15s
-
-    Clear Element Text
-    ...    ${champ connexion apres creation hote}
-
-    Input Text
-    ...    ${champ connexion apres creation hote}
+    Wait Until Keyword Succeeds
+    ...    3x
+    ...    500ms
+    ...    Renseigner et vérifier la connexion Hôte
     ...    ${utilisateur}
-
-    Clear Element Text
-    ...    ${champ mot de passe connexion apres creation hote}
-
-    Input Text
-    ...    ${champ mot de passe connexion apres creation hote}
     ...    ${mot_de_passe}
 
     Click Button
@@ -252,6 +242,50 @@ Se connecter avec le compte Hôte créé
     Wait Until Location Contains
     ...    /dashboard/
     ...    20s
+
+
+Renseigner et vérifier la connexion Hôte
+    [Arguments]    ${utilisateur}    ${mot_de_passe}
+
+    Wait Until Element Is Visible
+    ...    ${champ connexion apres creation hote}
+    ...    15s
+
+    Wait Until Element Is Enabled
+    ...    ${champ connexion apres creation hote}
+    ...    15s
+
+    Input Text
+    ...    ${champ connexion apres creation hote}
+    ...    ${utilisateur}
+
+    Wait Until Element Is Visible
+    ...    ${champ mot de passe connexion apres creation hote}
+    ...    15s
+
+    Wait Until Element Is Enabled
+    ...    ${champ mot de passe connexion apres creation hote}
+    ...    15s
+
+    Input Password
+    ...    ${champ mot de passe connexion apres creation hote}
+    ...    ${mot_de_passe}
+
+    Wait Until Element Is Enabled
+    ...    ${bouton connexion apres creation hote}
+    ...    10s
+
+    ${champ}=    Get WebElement
+    ...    ${champ mot de passe connexion apres creation hote}
+
+    ${mot_de_passe_renseigne}=    Execute Javascript
+    ...    return arguments[0].value.length > 0;
+    ...    ARGUMENTS
+    ...    ${champ}
+
+    Should Be True
+    ...    ${mot_de_passe_renseigne}
+    ...    Le champ du mot de passe est vide avant validation.
 
 
 Le tableau de bord Hôte doit contenir les fonctions Hôte
